@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediRoute Rwanda | Healthcare Logistics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="auth-screen" id="auth-screen">
+    <section class="auth-card">
+      <div class="brand-mark auth-mark">M</div>
+      <div class="eyebrow">MEDIROUTE RWANDA · SECURE DEMO</div>
+      <h1 id="auth-title">Welcome back</h1>
+      <p id="auth-description" class="muted">Sign in to access your workspace.</p>
+      <form id="setup-form" hidden>
+        <label for="setup-name">Administrator full name</label><input id="setup-name" required maxlength="80" autocomplete="name">
+        <label for="setup-username">Username</label><input id="setup-username" required maxlength="40" autocomplete="username">
+        <label for="setup-password">Password (at least 10 characters)</label><input id="setup-password" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
+        <button class="primary-btn submit-btn" type="submit">Create administrator</button>
+      </form>
+      <form id="login-form" hidden>
+        <label for="login-username">Username</label><input id="login-username" required autocomplete="username">
+        <label for="login-password">Password</label><input id="login-password" type="password" required autocomplete="current-password">
+        <button class="primary-btn submit-btn" type="submit">Sign in</button>
+      </form>
+      <p class="form-note">Use fictional demo accounts only. This local learning prototype is not ready for internet deployment.</p>
+      <p id="auth-error" class="auth-error" role="alert"></p>
+    </section>
+  </div>
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div><strong>MediRoute</strong><span>RWANDA</span></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-view="inventory"><span>▤</span> Inventory</button>
+      <button class="nav-item" data-view="requests"><span>⇄</span> Supply requests</button>
+      <button class="nav-item" data-view="delivery"><span>⌁</span> Delivery tracking</button>
+      <button class="nav-item" data-view="reports"><span>▥</span> Reports & insights</button>
+      <button class="nav-item" data-view="forecast" id="forecast-nav" hidden><span>◷</span> Forecast & procurement</button>
+      <button class="nav-item" data-view="users" hidden><span>♙</span> User management</button>
+      <button class="nav-item" data-view="notifications"><span>♧</span> Notifications</button>
+      <button class="nav-item" data-view="audit" hidden><span>≡</span> Activity log</button>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Built for better access</strong>
+        <p>A learning prototype for healthcare supply coordination in Rwanda.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar" id="profile-avatar">MR</div>
+        <div class="profile-copy"><strong id="profile-name">Signed in</strong><span id="profile-role">User role</span></div>
+        <button class="text-btn" id="logout-btn" type="button">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">HEALTHCARE LOGISTICS PLATFORM</div>
+          <h1 id="page-title">Overview</h1>
+        </div>
+        <div class="top-actions">
+          <span class="demo-pill"><span class="dot"></span> DEMO DATA</span>
+          <button class="primary-btn" id="new-request-top">＋ New request</button>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="welcome-kicker">MEDIROUTE RWANDA · DEMO WORKSPACE</p>
+          <h2>Good morning, health teams. <span>👋</span></h2>
+          <p class="muted">A clearer view of essential supplies helps teams act earlier.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><div class="art-circle">✚</div><div class="art-line"></div><div class="art-dot"></div></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Inventory summary">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total tracked items</span><span class="stat-icon blue">▤</span></div>
+          <div class="stat-number" id="total-items">8</div>
+          <div class="stat-foot">Across demo inventory</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Low-stock items</span><span class="stat-icon amber">⚑</span></div>
+          <div class="stat-number" id="low-items">3</div>
+          <div class="stat-foot"><span class="tiny-dot amber-dot"></span> Needs attention</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Open requests</span><span class="stat-icon violet">⇄</span></div>
+          <div class="stat-number" id="open-requests">2</div>
+          <div class="stat-foot">Awaiting review or delivery</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Requests completed</span><span class="stat-icon green">✓</span></div>
+          <div class="stat-number" id="completed-requests">4</div>
+          <div class="stat-foot">Demo activity this month</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel inventory-panel" id="inventory-section">
+          <div class="panel-heading">
+            <div><h3>Inventory at a glance</h3><p>Monitor essential supplies and spot low stock early.</p></div>
+            <button class="text-btn" data-go="inventory">View inventory →</button>
+          </div>
+          <div class="inventory-toolbar">
+            <label class="search-box" for="inventory-search"><span aria-hidden="true">⌕</span><input id="inventory-search" type="search" placeholder="Search supplies..." autocomplete="off"></label>
+            <button class="primary-btn compact-btn" id="add-item-btn" type="button">＋ Add item</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ITEM</th><th>STOCK LEVEL</th><th>STATUS</th><th>EXPIRY</th><th>ACTIONS</th></tr></thead>
+              <tbody id="inventory-body"></tbody>
+            </table>
+            <p class="empty-state" id="inventory-empty" hidden>No matching supplies found.</p>
+          </div>
+          <div class="panel-footer"><span class="tiny-dot green-dot"></span> Demo quantities only — not clinical guidance.</div>
+        </article>
+
+        <article class="panel request-panel" id="requests-section">
+          <div class="panel-heading">
+            <div><h3>Recent supply requests</h3><p>Follow each request from submission to receipt.</p></div>
+            <button class="icon-btn" id="new-request-side" aria-label="Create a request">＋</button>
+          </div>
+          <div id="request-list" class="request-list"></div>
+          <button class="outline-btn full-width" data-go="requests">Manage requests</button>
+        </article>
+      </section>
+
+      <section class="panel request-management-panel" id="request-management">
+        <div class="panel-heading">
+          <div><h3>Supply request management</h3><p>Update demo request progress from review through delivery.</p></div>
+          <span class="demo-pill">DEMO WORKFLOW</span>
+        </div>
+        <div class="table-wrap">
+          <table class="request-management-table">
+            <thead><tr><th>REQUEST ID</th><th>FACILITY</th><th>SUPPLY ITEM</th><th>QUANTITY</th><th>CURRENT STATUS</th><th>UPDATE STATUS</th></tr></thead>
+            <tbody id="request-management-body"></tbody>
+          </table>
+          <p class="empty-state" id="requests-empty" hidden>No supply requests yet. Create one using “New request”.</p>
+        </div>
+        <div class="panel-footer"><span class="tiny-dot green-dot"></span> Requests and status updates are saved in this browser when storage is available.</div>
+      </section>
+
+
+      <section class="panel delivery-panel app-view-section" id="delivery-section">
+        <div class="panel-heading"><div><h3>Dispatch & delivery coordination</h3><p>Assign approved demo requests, record handovers and track delivery milestones.</p></div><span class="demo-pill">SIMULATED LOGISTICS</span></div>
+        <form id="dispatch-form" class="dispatch-form">
+          <label>Approved supply request<select id="dispatch-request" required></select></label>
+          <label>Inventory Officer username<input id="dispatch-assignee" required maxlength="40" placeholder="e.g. stock.officer"></label>
+          <label>Transport mode<select id="dispatch-mode" required><option>Motorcycle</option><option>Vehicle</option><option>Drone (simulation)</option><option>Other</option></select></label>
+          <button class="primary-btn" type="submit" id="dispatch-submit">Assign delivery</button>
+        </form>
+        <div class="panel-footer">Only approved requests can be assigned. The assigned account must be an active Inventory Officer.</div>
+        <div class="table-wrap dispatch-table-wrap"><table class="dispatch-table"><thead><tr><th>Tracking code</th><th>Request / destination</th><th>Supply</th><th>Assigned to</th><th>Transport</th><th>Status</th><th>Update</th><th>History</th></tr></thead><tbody id="deliveries-body"></tbody></table></div>
+        <p class="empty-state" id="deliveries-empty" hidden>No deliveries assigned yet. Approve a request and assign it above.</p>
+        <div id="delivery-history" class="delivery-history" aria-live="polite"></div>
+        <p class="panel-footer"><span class="tiny-dot amber-dot"></span> Transport and tracking are simulated. No live GPS, drone, carrier or proof-of-delivery integration is connected.</p>
+      </section>
+
+      <section class="panel reports-panel app-view-section" id="reports-section">
+        <div class="panel-heading">
+          <div><h3>Reports & insights</h3><p>Summary based on fictional demo inventory and requests.</p></div>
+          <button class="primary-btn compact-btn" id="export-report-btn" type="button">↓ Export CSV</button>
+        </div>
+        <div class="report-cards">
+          <article class="report-card"><span>Inventory items</span><strong id="report-total-items">0</strong><small>Distinct supply types</small></article>
+          <article class="report-card warning-card"><span>Low-stock items</span><strong id="report-low-items">0</strong><small>At or below threshold</small></article>
+          <article class="report-card"><span>Open requests</span><strong id="report-open-requests">0</strong><small>Not yet delivered</small></article>
+          <article class="report-card success-card"><span>Delivered requests</span><strong id="report-delivered-requests">0</strong><small>Marked delivered in demo</small></article>
+        </div>
+        <div class="report-detail-grid">
+          <div>
+            <h4>Restock suggestions</h4>
+            <p class="muted">Rule-based suggestions using the demo low-stock threshold; not medical advice.</p>
+            <div id="restock-suggestions" class="suggestion-list"></div>
+          </div>
+          <div>
+            <h4>Request status breakdown</h4>
+            <div id="request-breakdown" class="breakdown-list"></div>
+          </div>
+        </div>
+        <p class="panel-footer"><span class="tiny-dot green-dot"></span> CSV export contains demo data only. No patient information is collected.</p>
+      </section>
+
+
+
+      <section class="panel app-view-section forecast-panel" id="forecast-section" hidden>
+        <div class="panel-heading">
+          <div><h3>Inventory forecasting & procurement</h3><p>Rule-based estimates from recorded usage in the last 30 days. Demo data only.</p></div>
+          <button class="primary-btn compact-btn" id="export-forecast-btn" type="button">↓ Export procurement CSV</button>
+        </div>
+        <div class="forecast-controls">
+          <label for="lead-time-days">Supplier lead time (days)</label>
+          <input id="lead-time-days" type="number" min="1" max="180" value="14">
+          <button class="outline-btn" id="refresh-forecast-btn" type="button">Refresh forecast</button>
+        </div>
+        <div class="forecast-cards">
+          <article class="report-card"><span>Items analysed</span><strong id="forecast-total">0</strong><small>Current inventory</small></article>
+          <article class="report-card warning-card"><span>Stock risks</span><strong id="forecast-risks">0</strong><small>Low stock or projected stockout</small></article>
+          <article class="report-card"><span>Items with usage history</span><strong id="forecast-history">0</strong><small>Recorded use in 30 days</small></article>
+          <article class="report-card"><span>Expiry warnings</span><strong id="forecast-expiry">0</strong><small>Expired or expiring within 90 days</small></article>
+        </div>
+        <div class="usage-entry">
+          <div><h4>Record supply usage</h4><p class="muted">This records a fictional usage event and deducts the quantity from stock.</p></div>
+          <form id="consumption-form" class="consumption-form">
+            <label>Supply item<select id="consumption-code" required></select></label>
+            <label>Quantity used<input id="consumption-quantity" type="number" min="1" step="1" required></label>
+            <label>Note (optional)<input id="consumption-note" maxlength="160" placeholder="Demo usage entry"></label>
+            <button class="primary-btn" type="submit">Record usage</button>
+          </form>
+        </div>
+        <div class="table-wrap forecast-table-wrap">
+          <table><thead><tr><th>SUPPLY</th><th>ON HAND</th><th>USED (30D)</th><th>AVG / DAY</th><th>DAYS LEFT</th><th>ORDER QTY</th><th>STOCK RISK</th><th>EXPIRY</th></tr></thead><tbody id="forecast-body"></tbody></table>
+        </div>
+        <p class="panel-footer">Forecasts are arithmetic estimates, not AI predictions or medical/procurement advice. Items without recorded usage are marked as having insufficient data. Verify quantities, supplier lead times and expiry dates before acting.</p>
+      </section>
+
+      <section class="panel app-view-section" id="notifications-section" hidden>
+        <div class="panel-heading"><div><h3>Notifications</h3><p>Workspace alerts for requests and demo stock levels.</p></div><button class="text-btn" id="refresh-notifications" type="button">Refresh</button></div>
+        <div id="notifications-list" class="activity-list"><p class="muted">Loading notifications…</p></div>
+        <p class="panel-footer">Notifications contain operational demo events only. They are not emergency alerts.</p>
+      </section>
+      <section class="panel app-view-section" id="audit-section" hidden>
+        <div class="panel-heading"><div><h3>Activity history</h3><p>Administrator-only record of important account and workspace actions.</p></div><button class="text-btn" id="refresh-audit" type="button">Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>WHEN</th><th>USER</th><th>ACTION</th><th>RECORD</th><th>DETAILS</th></tr></thead><tbody id="audit-body"></tbody></table></div>
+        <p class="panel-footer">Audit history is append-only through this interface. Do not store patient details or passwords here.</p>
+      </section>
+
+      <section class="panel users-panel app-view-section" id="users-section" hidden>
+        <div class="panel-heading"><div><h3>User management</h3><p>Create demo accounts and assign workspace permissions.</p></div><span class="demo-pill">ADMIN ONLY</span></div>
+        <form id="user-form" class="user-form-grid">
+          <label>Full name<input id="user-full-name" required maxlength="80"></label>
+          <label>Username<input id="user-username" required maxlength="40"></label>
+          <label>Temporary password<input id="user-password" type="password" required minlength="10" maxlength="128"></label>
+          <label>Role<select id="user-role"><option value="inventory_officer">Inventory Officer</option><option value="facility_staff">Facility Staff</option><option value="admin">Administrator</option></select></label>
+          <label id="user-facility-wrap" hidden>Assigned demo facility<input id="user-facility" maxlength="100" placeholder="Demo Health Centre A"></label>
+          <button class="primary-btn" type="submit">＋ Create user</button>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>NAME</th><th>USERNAME</th><th>ROLE</th><th>FACILITY</th><th>ACCESS</th></tr></thead><tbody id="users-body"></tbody></table></div>
+        <p class="form-note">Share temporary credentials securely and ask each user to change their password before any real deployment. Password-change workflow is not included in this learning milestone.</p>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel insight-panel">
+          <div class="insight-symbol">✦</div>
+          <div><h3>Prototype insight</h3><p>Low-stock alerts can help teams identify supply risks earlier. A real deployment would need validated data, facility workflows, permissions and safety review.</p></div>
+        </article>
+        <article class="panel steps-panel">
+          <h3>Project roadmap</h3>
+          <div class="roadmap"><span class="step done">1</span><div><strong>Frontend prototype</strong><p>Completed · HTML, CSS, JavaScript</p></div><span class="roadmap-tag done-tag">IN PROGRESS</span></div>
+          <div class="roadmap"><span class="step">2</span><div><strong>Flask API + database</strong><p>Save inventory and requests</p></div><span class="roadmap-tag">NEXT</span></div>
+          <div class="roadmap"><span class="step">3</span><div><strong>Test with real users</strong><p>Only with authorized partners</p></div><span class="roadmap-tag">LATER</span></div>
+        </article>
+      </section>
+
+      <footer>MEDIROUTE RWANDA <span>•</span> LEARNING PROTOTYPE 1.0.0 RC2 <span class="footer-right">No real health-facility data</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="inventory-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="inventory-modal-title">
+      <button class="modal-close" id="close-inventory-modal" aria-label="Close">×</button>
+      <div class="eyebrow">INVENTORY MANAGEMENT</div>
+      <h2 id="inventory-modal-title">Add supply item</h2>
+      <p class="muted">Use fictional demo information only.</p>
+      <form id="inventory-form">
+        <label for="new-item-name">Supply name</label>
+        <input id="new-item-name" name="name" required maxlength="70" placeholder="e.g. Disposable aprons">
+        <label for="new-item-code">Short code (2–4 letters)</label>
+        <input id="new-item-code" name="code" required minlength="2" maxlength="4" pattern="[A-Za-z]{2,4}" placeholder="e.g. DA">
+        <label for="new-item-quantity">Current quantity</label>
+        <input id="new-item-quantity" name="quantity" type="number" min="0" max="100000" required placeholder="e.g. 30">
+        <label for="new-item-unit">Unit</label>
+        <select id="new-item-unit" name="unit" required>
+          <option value="">Choose unit</option><option>boxes</option><option>kits</option><option>packs</option><option>bottles</option><option>units</option>
+        </select>
+        <label for="new-item-threshold">Low-stock threshold</label>
+        <input id="new-item-threshold" name="threshold" type="number" min="1" max="100000" required placeholder="e.g. 10">
+        <label for="new-item-expiry">Expiry month (optional)</label>
+        <input id="new-item-expiry" name="expiry" type="month">
+        <button class="primary-btn submit-btn" type="submit">Add to demo inventory</button>
+      </form>
+      <p class="form-note">Demo inventory is saved to the local SQLite database through the Flask API. Not a production medical inventory system.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="request-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="close-modal" aria-label="Close">×</button>
+      <div class="eyebrow">SUPPLY COORDINATION</div>
+      <h2 id="modal-title">Create a supply request</h2>
+      <p class="muted">Demo requests are saved to the local SQLite database through the Flask API.</p>
+      <form id="request-form">
+        <label for="facility">Health facility (demo)</label>
+        <input id="facility" name="facility" required maxlength="70" placeholder="e.g. Nyamata Health Centre">
+        <label for="item">Supply item</label>
+        <select id="item" name="item" required>
+          <option value="">Choose an item</option>
+          <option>Examination gloves</option><option>Rapid diagnostic tests</option>
+          <option>Gauze bandages</option><option>Personal protective equipment</option>
+          <option>Other essential supply</option>
+        </select>
+        <label for="quantity">Quantity requested</label>
+        <input id="quantity" name="quantity" type="number" min="1" max="10000" required placeholder="e.g. 50">
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority"><option>Standard</option><option>High — review needed</option></select>
+        <button class="primary-btn submit-btn" type="submit">Submit demo request</button>
+      </form>
+      <p class="form-note">Do not enter patient information or sensitive operational data.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
